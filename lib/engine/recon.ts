@@ -283,6 +283,7 @@ export function reconAggregator(f: Facts, c: Collected): void {
     for (const o of byCycle.get(cy.cycleId) ?? []) {
       if (bad.has(o.id)) mark(f, o.id, "mismatched", link?.resultId ?? null, `Order-level issue: ${bad.get(o.id)}`);
       else if (!f.hasBank) mark(f, o.id, "matched", null);
+      else if (!link?.bank && cy.expectedPayoutDate > cfg.periodEnd) f.excluded.add(o.id); // payout in transit: not yet reconcilable
       else if (!link?.bank) mark(f, o.id, "unmatched", link?.resultId ?? null, "No bank credit for this cycle");
       else mark(f, o.id, cycleBad ? "mismatched" : "matched", link.resultId);
     }

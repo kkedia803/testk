@@ -357,7 +357,7 @@ export function buildWorld(): World {
       let amount = p.fixed ?? 0;
       if (!p.fixed) {
         const keep: typeof outstanding = [];
-        for (const o of outstanding) (dayDiff(o.date, p.date) >= 5 ? (amount += o.amount) : keep.push(o));
+        for (const o of outstanding) { if (dayDiff(o.date, p.date) >= 5) amount += o.amount; else keep.push(o); }
         outstanding.length = 0; outstanding.push(...keep);
       }
       if (amount <= 0) continue;

@@ -1,5 +1,5 @@
 import type { RulesConfig } from "../../config/rules-config";
-import { dayDiff } from "../../domain/dates";
+import { dayDiff, fmtDateShort } from "../../domain/dates";
 import { formatBps, formatINR } from "../../domain/format";
 import { isDigitTransposition } from "../../domain/normalise";
 import type { EvidenceItem, ExceptionType, ISODate, ImpactKind, OutletKey, Paise, ReconId, Severity, SourceKind } from "../../domain/types";
@@ -44,7 +44,6 @@ export interface Rule {
 }
 
 const inr = (p: Paise) => formatINR(p);
-const vendorName = (k: string) => VENDORS.find((v) => v.key === k)?.name ?? k;
 const PLAT = (p: string) => (p === "swiggy" ? "Swiggy" : "Zomato");
 
 const byCycle = <T extends { order: { cycleId: string } }>(xs: T[]) => {
@@ -339,7 +338,7 @@ const B01: Rule = {
   id: "R-B01", name: "Bank credit not in books", recon: "aggregator", exceptionTypes: ["BANK_CREDIT_NOT_IN_BOOKS"], severity: "medium", impactKind: "books_correction",
   description: "A bank credit has no receipt voucher in Tally.", params: () => ({}),
   check: (f) => f.bankOrphans.filter((b) => b.deposit > 0).map((b) => ({
-    type: "BANK_CREDIT_NOT_IN_BOOKS", title: `Bank credit of ${inr(b.deposit)} on ${b.date} not booked`, explanation: `${b.narration}`, amount: b.deposit, outletId: outletKey(b.outletId),
+    type: "BANK_CREDIT_NOT_IN_BOOKS", title: `Bank credit of ${inr(b.deposit)} on ${fmtDateShort(b.date)} not booked`, explanation: `${b.narration}`, amount: b.deposit, outletId: outletKey(b.outletId),
     counterparty: b.platform ? `${PLAT(b.platform)}${b.outletId ? ` – ${b.outletId === "KOR" ? "Koramangala" : "Indiranagar"}` : ""}` : b.narration.slice(0, 40), date: b.date, keys: { utr: b.utr ?? `${b.date}|${b.deposit}` },
     recordIds: [{ side: "bank", ids: [b.id] }], matchResultId: null, linkKey: b.utr ?? undefined, primarySource: "bank", evidence: [{ label: "Bank narration", value: b.narration, recordId: b.id, source: "bank" }, { label: "Amount", value: inr(b.deposit) }],
     vars: { amt: b.deposit, party: b.platform ? PLAT(b.platform) : "the payer", utr: b.utr ?? "" },
@@ -386,7 +385,7 @@ const B04: Rule = {
   description: "A bank debit has no payment voucher, or a Tally payment has no bank debit.", params: () => ({}),
   check: (f) => [
     ...f.bankOrphans.filter((b) => b.withdrawal > 0).map((b) => ({
-      type: "BANK_DEBIT_NOT_IN_BOOKS", title: `Bank debit of ${inr(b.withdrawal)} on ${b.date} not booked`, explanation: b.narration, amount: b.withdrawal, outletId: "COMPANY", counterparty: b.narration.slice(0, 40), date: b.date, keys: { utr: b.utr ?? `${b.date}|${b.withdrawal}` },
+      type: "BANK_DEBIT_NOT_IN_BOOKS", title: `Bank debit of ${inr(b.withdrawal)} on ${fmtDateShort(b.date)} not booked`, explanation: b.narration, amount: b.withdrawal, outletId: "COMPANY", counterparty: b.narration.slice(0, 40), date: b.date, keys: { utr: b.utr ?? `${b.date}|${b.withdrawal}` },
       recordIds: [{ side: "bank", ids: [b.id] }], matchResultId: null, primarySource: "bank", evidence: [{ label: "Bank narration", value: b.narration, recordId: b.id, source: "bank" }], vars: { amt: b.withdrawal, narration: b.narration.slice(0, 40) },
     } as RuleHit)),
     ...f.entryOrphans.filter((e) => e.voucherType === "Payment").map((e) => ({
