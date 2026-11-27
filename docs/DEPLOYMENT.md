@@ -21,3 +21,9 @@ The workspace is stored in the user's browser (IndexedDB). That keeps the demo f
 (`lib/exceptions/workflow.ts`) is pure and API-shaped, so a database can replace IndexedDB later without changing the UI.
 
 **Self-hosting**: `npm run build && npm start`.
+
+**GitHub Actions**
+
+* `.github/workflows/ci.yml` runs typecheck, lint, tests and the production build on every push to `main` and on pull requests.
+* `.github/workflows/deploy.yml` deploys `main` to Vercel. GitHub Pages cannot host this app because it needs server-side API routes.
+  Add the repository secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (from `vercel link` / your Vercel account). Without them the job skips itself.
