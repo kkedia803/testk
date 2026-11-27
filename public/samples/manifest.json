@@ -1,0 +1,647 @@
+{
+  "seed": 20261031,
+  "period": "2026-10",
+  "asOf": "2026-11-10",
+  "entity": "Saffron Spoon Hospitality Pvt Ltd",
+  "note": "All data is synthetic. Aggregator report column layouts are simulated. GSTINs are fake (checksum-valid only).",
+  "files": [
+    {
+      "name": "tally_daybook_oct2026.xlsx",
+      "kind": "tally_daybook",
+      "outletId": null,
+      "autoLoad": true,
+      "format": "XLSX",
+      "description": "TallyPrime Day Book export for October 2026: purchases, payments, receipts and weekly aggregator settlement journals.",
+      "contains": [
+        "V1",
+        "V2",
+        "V3",
+        "V6",
+        "G3",
+        "G5",
+        "A7",
+        "A8",
+        "A9"
+      ]
+    },
+    {
+      "name": "tally_hdfc_bank_ledger_oct2026.csv",
+      "kind": "tally_ledger",
+      "outletId": null,
+      "autoLoad": true,
+      "format": "CSV",
+      "description": "Tally ledger export for the HDFC bank account. Vouchers already in the Day Book are de-duplicated.",
+      "contains": []
+    },
+    {
+      "name": "swiggy_payout_koramangala_oct2026.xlsx",
+      "kind": "swiggy_payout",
+      "outletId": "KOR",
+      "autoLoad": true,
+      "format": "XLSX",
+      "description": "Swiggy weekly payout report (summary + order level), koramangala. Column layout is simulated.",
+      "contains": [
+        "A3",
+        "A5",
+        "A9"
+      ]
+    },
+    {
+      "name": "zomato_settlement_koramangala_oct2026.csv",
+      "kind": "zomato_payout",
+      "outletId": "KOR",
+      "autoLoad": true,
+      "format": "CSV",
+      "description": "Zomato settlement report (order level, ~26 columns), koramangala. Column layout is simulated.",
+      "contains": [
+        "A1",
+        "A8"
+      ]
+    },
+    {
+      "name": "swiggy_payout_indiranagar_oct2026.xlsx",
+      "kind": "swiggy_payout",
+      "outletId": "IND",
+      "autoLoad": true,
+      "format": "XLSX",
+      "description": "Swiggy weekly payout report (summary + order level), indiranagar. Column layout is simulated.",
+      "contains": [
+        "A2",
+        "A6",
+        "N3"
+      ]
+    },
+    {
+      "name": "zomato_settlement_indiranagar_oct2026.csv",
+      "kind": "zomato_payout",
+      "outletId": "IND",
+      "autoLoad": true,
+      "format": "CSV",
+      "description": "Zomato settlement report (order level, ~26 columns), indiranagar. Column layout is simulated.",
+      "contains": [
+        "A4",
+        "A7"
+      ]
+    },
+    {
+      "name": "hdfc_statement_oct2026.csv",
+      "kind": "bank_statement",
+      "outletId": null,
+      "autoLoad": true,
+      "format": "CSV",
+      "description": "HDFC-style current account statement for October 2026.",
+      "contains": [
+        "A1",
+        "A6",
+        "A7",
+        "N3"
+      ]
+    },
+    {
+      "name": "hdfc_statement_oct2026.xlsx",
+      "kind": "bank_statement",
+      "outletId": null,
+      "autoLoad": false,
+      "format": "XLSX",
+      "description": "Same statement as XLSX. Uploading it after the CSV is rejected as a duplicate statement (demonstrates upload validation).",
+      "contains": []
+    },
+    {
+      "name": "vendor_freshfarms_oct2026.pdf",
+      "kind": "vendor_statement",
+      "outletId": null,
+      "autoLoad": true,
+      "format": "PDF",
+      "description": "Fresh Farms Agro statement of account (text-layer PDF).",
+      "contains": [
+        "V1",
+        "N2"
+      ]
+    },
+    {
+      "name": "vendor_coastal_seafoods_oct2026.pdf",
+      "kind": "vendor_statement",
+      "outletId": null,
+      "autoLoad": true,
+      "format": "PDF",
+      "description": "Coastal Seafoods statement (text-layer PDF, no running balance).",
+      "contains": [
+        "V2",
+        "G2"
+      ]
+    },
+    {
+      "name": "vendor_dailydairy_oct2026.xlsx",
+      "kind": "vendor_statement",
+      "outletId": null,
+      "autoLoad": true,
+      "format": "XLSX",
+      "description": "Daily Dairy Products ledger statement.",
+      "contains": [
+        "V3",
+        "N4"
+      ]
+    },
+    {
+      "name": "vendor_packright_oct2026.xlsx",
+      "kind": "vendor_statement",
+      "outletId": null,
+      "autoLoad": true,
+      "format": "XLSX",
+      "description": "PackRight Packaging statement (merged title, text balances).",
+      "contains": [
+        "V4",
+        "G1"
+      ]
+    },
+    {
+      "name": "vendor_spiceroute_oct2026.xlsx",
+      "kind": "vendor_statement",
+      "outletId": null,
+      "autoLoad": true,
+      "format": "XLSX",
+      "description": "Spice Route Traders account summary (credit note shown as a negative total).",
+      "contains": [
+        "V5",
+        "V6",
+        "G4",
+        "G5",
+        "N6"
+      ]
+    },
+    {
+      "name": "vendor_shreeganesh_gas_photo.jpg",
+      "kind": "vendor_statement",
+      "outletId": null,
+      "autoLoad": true,
+      "format": "JPG",
+      "description": "Phone photo of a printed Shree Ganesh Gas statement. Without an AI key a pre-recorded demo extraction is used (not live OCR).",
+      "contains": [
+        "X1",
+        "N1"
+      ]
+    },
+    {
+      "name": "gstr2b_29AAKCS4821M1ZS_oct2026.xlsx",
+      "kind": "gstr2b",
+      "outletId": null,
+      "autoLoad": true,
+      "format": "XLSX",
+      "description": "GSTR-2B (B2B) for October 2026, simulated portal layout.",
+      "contains": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "N5",
+        "N7"
+      ]
+    }
+  ],
+  "counts": {
+    "orders": {
+      "swiggy:KOR": 1233,
+      "swiggy:IND": 860,
+      "zomato:KOR": 991,
+      "zomato:IND": 706
+    },
+    "vendorLines": {
+      "FFA": 10,
+      "CSF": 8,
+      "DDP": 11,
+      "PRP": 5,
+      "SRT": 8,
+      "SGG": 4
+    },
+    "bankTxns": 101,
+    "tallyVouchers": 164,
+    "gstr2bRows": 30
+  },
+  "bank": {
+    "openingPaise": 84231540,
+    "closingPaise": 141016748
+  },
+  "expectedExceptions": [
+    {
+      "plantId": "A2",
+      "type": "AGG_EXCESS_COMMISSION",
+      "outletId": "IND",
+      "keys": {
+        "platform": "swiggy",
+        "cycleId": "SWG-IND-2026W42"
+      },
+      "impactPaise": 265173,
+      "severity": "high",
+      "impactKind": "recoverable",
+      "afterCorrection": true,
+      "description": "Swiggy Indiranagar W42: every delivered order charged 25% commission instead of the contracted 22%.",
+      "expected": false
+    },
+    {
+      "plantId": "A3",
+      "type": "AGG_TDS_RATE",
+      "outletId": "KOR",
+      "keys": {
+        "platform": "swiggy",
+        "cycleId": "SWG-KOR-2026W41"
+      },
+      "impactPaise": 109928,
+      "severity": "medium",
+      "impactKind": "recoverable",
+      "afterCorrection": true,
+      "description": "Swiggy Koramangala W41: TDS u/s 194O deducted at 1% instead of 0.1%.",
+      "expected": false
+    },
+    {
+      "plantId": "A4",
+      "type": "AGG_REFUND_ON_DELIVERED",
+      "outletId": "IND",
+      "keys": {
+        "platform": "zomato",
+        "cycleId": "ZOM-IND-2026W41"
+      },
+      "impactPaise": 148600,
+      "severity": "medium",
+      "impactKind": "recoverable",
+      "afterCorrection": true,
+      "description": "Zomato Indiranagar W41: three delivered orders carry refund deductions (412 + 538 + 536).",
+      "expected": false
+    },
+    {
+      "plantId": "A5",
+      "type": "AGG_DUPLICATE_ORDER",
+      "outletId": "KOR",
+      "keys": {
+        "platform": "swiggy",
+        "cycleId": "SWG-KOR-2026W43",
+        "orderId": "590254224878"
+      },
+      "impactPaise": 45535,
+      "severity": "medium",
+      "impactKind": "recoverable",
+      "afterCorrection": true,
+      "description": "Swiggy Koramangala W43: order 590254224878 appears twice in the settlement report.",
+      "expected": false
+    },
+    {
+      "plantId": "A1",
+      "type": "AGG_SHORT_PAYMENT",
+      "outletId": "KOR",
+      "keys": {
+        "platform": "zomato",
+        "cycleId": "ZOM-KOR-2026W42"
+      },
+      "impactPaise": 325000,
+      "severity": "high",
+      "impactKind": "recoverable",
+      "afterCorrection": true,
+      "description": "Zomato Koramangala W42: bank credit is exactly ₹3,250 less than the settlement report net (same UTR).",
+      "expected": false
+    },
+    {
+      "plantId": "A6",
+      "type": "AGG_PAYOUT_DELAYED",
+      "outletId": "IND",
+      "keys": {
+        "platform": "swiggy",
+        "cycleId": "SWG-IND-2026W43"
+      },
+      "impactPaise": 0,
+      "severity": "low",
+      "impactKind": "timing",
+      "afterCorrection": true,
+      "description": "Swiggy Indiranagar W43: payout expected 28 Oct, credited 31 Oct (3 days, SLA is 2).",
+      "expected": false
+    },
+    {
+      "plantId": "T-SWG-KOR-2026W44",
+      "type": "AGG_PAYOUT_IN_TRANSIT",
+      "outletId": "KOR",
+      "keys": {
+        "platform": "swiggy",
+        "cycleId": "SWG-KOR-2026W44"
+      },
+      "impactPaise": 7400205,
+      "severity": "info",
+      "impactKind": "timing",
+      "afterCorrection": true,
+      "description": "Swiggy Koramangala W44: payout due 2026-11-04, after the statement period (in transit).",
+      "expected": true
+    },
+    {
+      "plantId": "T-SWG-IND-2026W44",
+      "type": "AGG_PAYOUT_IN_TRANSIT",
+      "outletId": "IND",
+      "keys": {
+        "platform": "swiggy",
+        "cycleId": "SWG-IND-2026W44"
+      },
+      "impactPaise": 4486051,
+      "severity": "info",
+      "impactKind": "timing",
+      "afterCorrection": true,
+      "description": "Swiggy Indiranagar W44: payout due 2026-11-04, after the statement period (in transit).",
+      "expected": true
+    },
+    {
+      "plantId": "T-ZOM-KOR-2026W44",
+      "type": "AGG_PAYOUT_IN_TRANSIT",
+      "outletId": "KOR",
+      "keys": {
+        "platform": "zomato",
+        "cycleId": "ZOM-KOR-2026W44"
+      },
+      "impactPaise": 5920737,
+      "severity": "info",
+      "impactKind": "timing",
+      "afterCorrection": true,
+      "description": "Zomato Koramangala W44: payout due 2026-11-05, after the statement period (in transit).",
+      "expected": true
+    },
+    {
+      "plantId": "T-ZOM-IND-2026W44",
+      "type": "AGG_PAYOUT_IN_TRANSIT",
+      "outletId": "IND",
+      "keys": {
+        "platform": "zomato",
+        "cycleId": "ZOM-IND-2026W44"
+      },
+      "impactPaise": 3583558,
+      "severity": "info",
+      "impactKind": "timing",
+      "afterCorrection": true,
+      "description": "Zomato Indiranagar W44: payout due 2026-11-05, after the statement period (in transit).",
+      "expected": true
+    },
+    {
+      "plantId": "V1",
+      "type": "VENDOR_DUPLICATE_BILL",
+      "outletId": "KOR",
+      "keys": {
+        "vendorKey": "FFA",
+        "docNoNorm": "FFA412"
+      },
+      "impactPaise": 1864000,
+      "severity": "high",
+      "impactKind": "cash_at_risk",
+      "afterCorrection": true,
+      "description": "Fresh Farms Agro invoice FFA/2526/0412 was booked twice in Tally (9 Oct and again 14 Oct). The vendor statement shows it once.",
+      "expected": false
+    },
+    {
+      "plantId": "V2",
+      "type": "VENDOR_INVOICE_MISSING_IN_BOOKS",
+      "outletId": "IND",
+      "keys": {
+        "vendorKey": "CSF",
+        "docNoNorm": "CS1187"
+      },
+      "impactPaise": 2730000,
+      "severity": "high",
+      "impactKind": "books_correction",
+      "afterCorrection": true,
+      "description": "Coastal Seafoods CS-1187 (24 Oct, delivered to Indiranagar) is on the vendor statement and in GSTR-2B but was never booked in Tally.",
+      "expected": false
+    },
+    {
+      "plantId": "G2",
+      "type": "GST_2B_NOT_IN_BOOKS",
+      "outletId": "COMPANY",
+      "keys": {
+        "gstin": "29AAFFC5678L1ZS",
+        "invoiceNoNorm": "CS1187"
+      },
+      "impactPaise": 130000,
+      "severity": "medium",
+      "impactKind": "itc_at_risk",
+      "afterCorrection": true,
+      "description": "GSTR-2B shows Coastal Seafoods CS-1187 with input GST that is not claimable until the bill is booked (related to V2).",
+      "expected": false
+    },
+    {
+      "plantId": "V3",
+      "type": "VENDOR_AMOUNT_MISMATCH",
+      "outletId": "KOR",
+      "keys": {
+        "vendorKey": "DDP",
+        "docNoNorm": "DDP938"
+      },
+      "impactPaise": 36000,
+      "severity": "medium",
+      "impactKind": "books_correction",
+      "afterCorrection": true,
+      "description": "Daily Dairy DDP-0938: vendor billed ₹12,480.00, Tally has ₹12,840.00 (digits transposed).",
+      "expected": false
+    },
+    {
+      "plantId": "V6",
+      "type": "VENDOR_AMOUNT_MISMATCH",
+      "outletId": "KOR",
+      "keys": {
+        "vendorKey": "SRT",
+        "docNoNorm": "SRT771"
+      },
+      "impactPaise": 99400,
+      "severity": "medium",
+      "impactKind": "books_correction",
+      "afterCorrection": true,
+      "description": "Spice Route SRT/0771/25-26: vendor charged 12% GST (₹15,904.00); Tally booked 5% (₹14,910.00).",
+      "expected": false
+    },
+    {
+      "plantId": "G4",
+      "type": "GST_VALUE_MISMATCH",
+      "outletId": "KOR",
+      "keys": {
+        "gstin": "29AAHFS4567P1Z8",
+        "invoiceNoNorm": "SRT771"
+      },
+      "impactPaise": 99400,
+      "severity": "medium",
+      "impactKind": "itc_at_risk",
+      "afterCorrection": true,
+      "description": "GSTR-2B has CGST+SGST of ₹1,704 for SRT/0771/25-26 while Tally booked ₹710 (related to V6).",
+      "expected": false
+    },
+    {
+      "plantId": "G1",
+      "type": "GST_ITC_MISSING_IN_2B",
+      "outletId": "IND",
+      "keys": {
+        "gstin": "29AAGCP3456N1ZS",
+        "invoiceNoNorm": "PRP2290"
+      },
+      "impactPaise": 450000,
+      "severity": "high",
+      "impactKind": "itc_at_risk",
+      "afterCorrection": true,
+      "description": "PackRight PRP-2290 (₹25,000 + ₹4,500 GST) is in Tally and on the vendor statement but missing from GSTR-2B: the vendor has not filed GSTR-1.",
+      "expected": false
+    },
+    {
+      "plantId": "G5",
+      "type": "GST_INVOICE_NO_SUGGESTED",
+      "outletId": "IND",
+      "keys": {
+        "gstin": "29AAHFS4567P1Z8",
+        "invoiceNoNorm": "SRT778"
+      },
+      "impactPaise": 0,
+      "severity": "low",
+      "impactKind": "none",
+      "afterCorrection": true,
+      "description": "Tally bill ref 'SR-778' differs from the GSTR-2B invoice number 'SRT/0778/25-26' (same GSTIN and amounts).",
+      "expected": false
+    },
+    {
+      "plantId": "V5",
+      "type": "VENDOR_CREDIT_NOT_IN_BOOKS",
+      "outletId": "COMPANY",
+      "keys": {
+        "vendorKey": "SRT",
+        "docNoNorm": "SRTCN21"
+      },
+      "impactPaise": 215000,
+      "severity": "medium",
+      "impactKind": "recoverable",
+      "afterCorrection": true,
+      "description": "Spice Route credit note SRT-CN-021 (₹2,150, damaged goods) is on the vendor statement but not booked in Tally.",
+      "expected": false
+    },
+    {
+      "plantId": "V4",
+      "type": "VENDOR_PAYMENT_NOT_ACKNOWLEDGED",
+      "outletId": "COMPANY",
+      "keys": {
+        "vendorKey": "PRP",
+        "date": "2026-10-28"
+      },
+      "impactPaise": 1500000,
+      "severity": "medium",
+      "impactKind": "books_correction",
+      "afterCorrection": true,
+      "description": "A ₹15,000 NEFT payment to PackRight on 28 Oct is in Tally and the bank but not acknowledged on the vendor statement.",
+      "expected": false
+    },
+    {
+      "plantId": "X1",
+      "type": "VENDOR_AMOUNT_MISMATCH",
+      "outletId": "IND",
+      "keys": {
+        "vendorKey": "SGG",
+        "docNoNorm": "SGG1051"
+      },
+      "impactPaise": 600,
+      "severity": "low",
+      "impactKind": "books_correction",
+      "afterCorrection": false,
+      "description": "Photo OCR reads Shree Ganesh SGG-1051 as ₹4,726 (confidence 0.58) while the true bill is ₹4,720. Disappears after the analyst corrects the row (FR-9).",
+      "expected": false
+    },
+    {
+      "plantId": "A9",
+      "type": "BOOKS_BANK_AMOUNT_MISMATCH",
+      "outletId": "KOR",
+      "keys": {
+        "utr": "AXISN26294258131"
+      },
+      "impactPaise": 3600,
+      "severity": "medium",
+      "impactKind": "books_correction",
+      "afterCorrection": true,
+      "description": "Swiggy Koramangala W42: Tally receipt is ₹84248.59 but the bank credit is ₹84284.59 (two rupee digits transposed).",
+      "expected": false
+    },
+    {
+      "plantId": "A7",
+      "type": "BANK_CREDIT_NOT_IN_BOOKS",
+      "outletId": "IND",
+      "keys": {
+        "utr": "ICICR26302838795"
+      },
+      "impactPaise": 4643937,
+      "severity": "medium",
+      "impactKind": "books_correction",
+      "afterCorrection": true,
+      "description": "Zomato Indiranagar W43: the 29 Oct bank credit has no receipt voucher in Tally (the settlement journal exists).",
+      "expected": false
+    },
+    {
+      "plantId": "A8",
+      "type": "BOOKS_RECEIPT_NOT_IN_BANK",
+      "outletId": "KOR",
+      "keys": {
+        "voucherNo": "R-0457"
+      },
+      "impactPaise": 4127500,
+      "severity": "high",
+      "impactKind": "cash_at_risk",
+      "afterCorrection": true,
+      "description": "Tally receipt R-0457 (30 Oct, Zomato Koramangala, ₹41,275, 'W44 advance') has no matching bank credit.",
+      "expected": false
+    },
+    {
+      "plantId": "G3",
+      "type": "GST_2B_NOT_IN_BOOKS",
+      "outletId": "COMPANY",
+      "keys": {
+        "gstin": "06AAACZ7654Q1ZI",
+        "invoiceNoNorm": "ZMTHR20261088213"
+      },
+      "impactPaise": 2875901,
+      "severity": "high",
+      "impactKind": "itc_at_risk",
+      "afterCorrection": true,
+      "description": "Zomato's monthly commission invoice (IGST 18%) is in GSTR-2B, but Tally books Zomato commission gross with no input-GST lines, so the ITC is never claimed.",
+      "expected": false
+    }
+  ],
+  "negativeControls": [
+    {
+      "id": "N3",
+      "description": "Swiggy Indiranagar W41 bank credit is ₹0.50 below the report net (rounding, within the ₹1 tolerance) and must not be flagged."
+    },
+    {
+      "id": "N8",
+      "description": "All other aggregator payouts are credited on the expected date and match to the paisa."
+    },
+    {
+      "id": "N6",
+      "description": "Spice Route 'SR-778' vs 'SRT/0778/25-26' is a fuzzy match with equal amount in the vendor reconciliation (noted, not an exception); only the GST side raises G5."
+    },
+    {
+      "id": "N1",
+      "description": "Shree Ganesh SGG-1043: vendor shows ₹9,440.60, Tally ₹9,441.00 (₹0.40, within the ₹1 tolerance)."
+    },
+    {
+      "id": "N2",
+      "description": "Fresh Farms invoice numbers 'FFA/25-26/412' vs 'FFA/2526/0412' match through normalisation in both vendor and GST reconciliations."
+    },
+    {
+      "id": "N4",
+      "description": "'Daily Dairy Pdts' (Tally) and 'DAILY DAIRY PRODUCTS PVT LTD' (statement) resolve to one party."
+    },
+    {
+      "id": "N5",
+      "description": "Urban Veggies and Daily Dairy are GST-exempt, so they are not expected in GSTR-2B."
+    },
+    {
+      "id": "N7",
+      "description": "Swiggy's single monthly commission invoice equals the sum of ten weekly Tally journals (GST aggregation)."
+    }
+  ],
+  "totals": {
+    "cashAtRiskPaise": 10656037,
+    "byImpactKind": {
+      "recoverable": 1109236,
+      "timing": 0,
+      "cash_at_risk": 5991500,
+      "books_correction": 9013537,
+      "itc_at_risk": 3555301,
+      "none": 0
+    },
+    "exceptionCount": 25,
+    "actionable": 21
+  }
+}

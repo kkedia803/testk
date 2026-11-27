@@ -1,0 +1,49 @@
+{
+  "e1c914022f61bf886e60237004c9bd367a01d0cee68ed52b6b8c95b54e2c2573": {
+    "vendorName": "Shree Ganesh Gas Agency",
+    "vendorGstin": "29AAIFS5678Q1ZZ",
+    "openingBalance": 340000,
+    "rows": [
+      {
+        "date": "2026-10-04",
+        "docType": "invoice",
+        "docNo": "SGG-1043",
+        "description": "LPG commercial cylinders",
+        "debit": 944060,
+        "credit": 0,
+        "balance": null,
+        "confidence": 0.86
+      },
+      {
+        "date": "2026-10-11",
+        "docType": "invoice",
+        "docNo": "SGG-1051",
+        "description": "LPG commercial cylinders",
+        "debit": 472600,
+        "credit": 0,
+        "balance": null,
+        "confidence": 0.58
+      },
+      {
+        "date": "2026-10-18",
+        "docType": "payment",
+        "docNo": null,
+        "description": "Payment received",
+        "debit": 0,
+        "credit": 1756100,
+        "balance": null,
+        "confidence": 0.88
+      },
+      {
+        "date": "2026-10-22",
+        "docType": "invoice",
+        "docNo": "SGG-1058",
+        "description": "LPG commercial cylinders",
+        "debit": 805822,
+        "credit": 0,
+        "balance": null,
+        "confidence": 0.91
+      }
+    ]
+  }
+}
