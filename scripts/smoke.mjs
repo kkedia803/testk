@@ -86,6 +86,23 @@ try {
     await page.waitForTimeout(700);
     await shot(n);
   }
+  // removing every file clears stale results instead of leaving them on screen
+  await page.goto(BASE + "/upload");
+  await page.getByText("Upload history").waitFor();
+  for (let i = 0; i < 40; i++) {
+    const btn = page.getByRole("button", { name: "Remove" }).first();
+    if (!(await btn.count())) break;
+    await btn.click();
+    await page.waitForTimeout(120);
+  }
+  await page.waitForTimeout(1500);
+  const remaining = await page.getByRole("button", { name: "Remove" }).count();
+  await page.goto(BASE + "/");
+  await page.waitForTimeout(800);
+  const empty = await page.getByText("No data yet").isVisible();
+  if (!empty) await shot("zz-not-empty");
+  check(empty, `removing all files clears results (empty state returns; ${remaining} remove buttons left)`);
+
   await page.goto(BASE + "/rules");
   await page.getByRole("button", { name: "Run all examples" }).click();
   await page.waitForTimeout(300);

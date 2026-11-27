@@ -1,16 +1,35 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { create } from "zustand";
-import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
+import { persist, type PersistStorage, type StorageValue } from "zustand/middleware";
 import { del, get, set, clear, keys } from "idb-keyval";
 import type { ActivityEvent, Exception, ExceptionState, OutletKey, ParsedDataset, ReconcileResult, UploadedFile, VendorInvoice } from "../domain/types";
 import { newState } from "../exceptions/workflow";
 
-const idbStorage: StateStorage = {
-  getItem: async (name) => (await get<string>(name)) ?? null,
-  setItem: async (name, value) => { await set(name, value); },
-  removeItem: async (name) => { await del(name); },
-};
+/**
+ * IndexedDB persistence without JSON.stringify: the workspace holds a few MB of parsed data, so values are stored
+ * with structured clone and writes are debounced (flushed when the tab is hidden) to keep the UI responsive.
+ */
+function createIdbStorage<S>(): PersistStorage<S> {
+  let pending: { name: string; value: StorageValue<S> } | null = null;
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  const flush = () => {
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (!pending) return;
+    const { name, value } = pending;
+    pending = null;
+    void set(name, value);
+  };
+  if (typeof window !== "undefined") {
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
+  }
+  return {
+    getItem: async (name) => (await get<StorageValue<S>>(name)) ?? null,
+    setItem: (name, value) => { pending = { name, value }; if (!timer) timer = setTimeout(flush, 150); },
+    removeItem: async (name) => { pending = null; await del(name); },
+  };
+}
 
 export interface QueueItem { id: string; name: string; stage: "queued" | "classifying" | "parsing" | "done" | "rejected"; message?: string }
 
@@ -81,7 +100,7 @@ export const useStore = create<WorkspaceState>()(
     }),
     {
       name: "maitri-workspace-v1",
-      storage: createJSONStorage(() => idbStorage),
+      storage: createIdbStorage<Partial<WorkspaceState>>(),
       partialize: (s) => ({ files: s.files, datasets: s.datasets, recon: s.recon, reconStale: s.reconStale, exceptionStates: s.exceptionStates, activity: s.activity, settings: s.settings, outletFilter: s.outletFilter }),
       version: 1,
     },

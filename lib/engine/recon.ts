@@ -158,7 +158,7 @@ export function reconVendor(f: Facts, c: Collected): void {
         mark(f, l.id, "unmatched", res.id);
       }
       for (const e of out.rightOrphans) {
-        if (e.date < "2026-10-01" || e.date > cfg.periodEnd) continue; // outside the statement period
+        if (e.date < `${cfg.period}-01` || e.date > cfg.periodEnd) continue; // outside the statement period
         const res = addResult(f, { recon: "vendor", outletId: outletKey(e.outletId), status: "unmatched", method: "none", score: 0, leftIds: [], rightIds: [e.id], thirdIds: [], diffs: [], notes: ["In Tally but not on the vendor statement"] }, `bo|${e.id}`);
         f.booksOrphanEntries.push(e);
         mark(f, e.id, "unmatched", res.id);

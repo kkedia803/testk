@@ -75,8 +75,13 @@ export async function ingestFiles(files: File[], origin: UploadedFile["origin"] 
 export async function reconcile(): Promise<void> {
   const st = useStore.getState();
   if (st.reconRunning) return;
-  const datasets: ParsedDataset[] = Object.values(st.datasets);
-  if (!datasets.length) { st.log("warn", "reconcile", "Nothing to reconcile yet. Upload files first."); return; }
+  const snapshot = st.datasets;
+  const datasets: ParsedDataset[] = Object.values(snapshot);
+  if (!datasets.length) {
+    // nothing left to reconcile: clear stale results instead of leaving them on screen
+    useStore.setState({ recon: null, exceptionStates: {}, reconStale: false });
+    return;
+  }
   st.setReconRunning(true);
   try {
     const payload = JSON.stringify({ datasets });
@@ -104,6 +109,8 @@ export async function reconcile(): Promise<void> {
   } finally {
     useStore.getState().setReconRunning(false);
   }
+  // files changed while this run was in flight: results are already stale, so run again
+  if (useStore.getState().datasets !== snapshot) await reconcile();
 }
 
 export async function loadSampleData(): Promise<void> {
