@@ -24,6 +24,6 @@ The workspace is stored in the user's browser (IndexedDB). That keeps the demo f
 
 **GitHub Actions**
 
-* `.github/workflows/ci.yml` runs typecheck, lint, tests and the production build on every push to `main` and on pull requests.
-* `.github/workflows/deploy.yml` deploys `main` to Vercel. GitHub Pages cannot host this app because it needs server-side API routes.
-  Add the repository secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (from `vercel link` / your Vercel account). Without them the job skips itself.
+`.github/workflows/ci.yml` runs typecheck, lint, tests and the production build on every push to `main` and on pull requests.
+There is no deploy workflow: once the repo is imported into Vercel, every push to `main` deploys automatically (no tokens or secrets needed).
+GitHub Pages cannot host this app because it needs server-side API routes.
